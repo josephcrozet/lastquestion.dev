@@ -54,6 +54,13 @@
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
+  "packageExtensions": {
+    "@astrojs/astro2tsx@0.1.3": {
+      "dependencies": {
+        "@emnapi/runtime": "1.11.3"
+      }
+    }
+  },
   "engines": {
     "bun": ">=1.5.0",
     "node": ">=26.0.0"
