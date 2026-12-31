@@ -18,13 +18,14 @@
     "knip": "knip",
     "check": "astro check --silent",
     "typecheck": "astro sync && tsc --runExternalCode",
+    "verify": "biome check --error-on-warnings && knip && bun run typecheck",
+    "verify:ci": "bun run --parallel --no-exit-on-error format lint knip check",
+    "fix": "bun run --sequential lint:fix format:fix",
     "test": "vitest run && playwright test",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "test:ci": "bun run --parallel --no-exit-on-error test:unit test:e2e",
-    "verify": "bun run --parallel --no-exit-on-error format lint knip check",
-    "fix": "bun run --sequential lint:fix format:fix",
-    "ci": "bun run verify && bun run build:ci && bun run test:ci"
+    "ci": "bun run verify:ci && bun run build:ci && bun run test:ci"
   },
   "simple-git-hooks": {
     "pre-push": "bun run ci"
