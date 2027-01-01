@@ -9,7 +9,7 @@
     "build": "astro build",
     "build:ci": "bun run --parallel build",
     "preview": "astro preview --open",
-    "start": "bun run build && bun run preview",
+    "start": "bun run typecheck && bun run build && bun run preview",
     "astro": "astro",
     "format": "biome check --linter-enabled=false . && prettier --check --log-level warn .",
     "format:fix": "biome format --write . && prettier --write --log-level warn .",
